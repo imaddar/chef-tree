@@ -1,0 +1,341 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+a { color: #f59e0b; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: #94a3b8;
+}
+
+/* Auth */
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.auth-card {
+  background: #1e293b;
+  border-radius: 1rem;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #334155;
+}
+
+.auth-card h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.auth-card h2 { font-size: 1.25rem; color: #94a3b8; margin-bottom: 1.5rem; }
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.auth-card input {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.auth-card input:focus { outline: 2px solid #f59e0b; border-color: transparent; }
+
+.auth-card button {
+  background: #f59e0b;
+  color: #0f172a;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.auth-card button:hover { background: #d97706; }
+.auth-card p { text-align: center; margin-top: 1rem; color: #94a3b8; }
+.error { color: #f87171; font-size: 0.875rem; }
+
+/* Dashboard */
+.dashboard { min-height: 100vh; }
+
+.dashboard-header {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-header h1 { font-size: 1.5rem; }
+.header-right { display: flex; align-items: center; gap: 1rem; color: #94a3b8; }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.btn-secondary:hover { border-color: #94a3b8; color: #e2e8f0; }
+
+.dashboard-body { padding: 2rem; max-width: 900px; margin: 0 auto; }
+
+.profile-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.profile-card h2 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.xp-label { color: #94a3b8; font-size: 0.875rem; margin: 0.25rem 0; }
+
+.xp-bar-container {
+  background: #0f172a;
+  border-radius: 9999px;
+  height: 10px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+
+.xp-bar {
+  background: #f59e0b;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+.nav-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.nav-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: block;
+  transition: border-color 0.2s, transform 0.2s;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-card:hover { border-color: #f59e0b; transform: translateY(-2px); text-decoration: none; }
+.nav-card-icon { font-size: 2rem; }
+.nav-card h3 { margin: 0.5rem 0 0.25rem; }
+.nav-card p { color: #94a3b8; font-size: 0.875rem; }
+
+/* Pages */
+.page-header {
+  padding: 1.5rem 2rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.page-header h1 { font-size: 1.75rem; }
+.back-link { color: #94a3b8; font-size: 0.875rem; }
+
+/* Recipes */
+.recipes-page { padding-bottom: 2rem; }
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+}
+
+.recipe-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.recipe-card:hover { border-color: #f59e0b; transform: translateY(-2px); text-decoration: none; }
+.recipe-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
+.recipe-card-header h3 { font-size: 1rem; }
+.recipe-cuisine { color: #94a3b8; font-size: 0.75rem; margin-bottom: 0.5rem; }
+.recipe-description { font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.75rem; }
+
+.recipe-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.tag {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 9999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.recipe-xp { color: #f59e0b; font-weight: 600; font-size: 0.875rem; }
+.difficulty { font-size: 0.75rem; }
+
+/* Recipe Detail */
+.recipe-detail-page { padding-bottom: 2rem; }
+.recipe-detail-card {
+  max-width: 700px;
+  margin: 1.5rem auto;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.recipe-detail-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+.recipe-detail-header h1 { font-size: 1.75rem; }
+.xp-badge {
+  display: inline-block;
+  background: #451a03;
+  color: #f59e0b;
+  border-radius: 9999px;
+  padding: 0.35rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin: 1rem 0;
+}
+
+.instructions { color: #cbd5e1; line-height: 1.7; margin-top: 0.5rem; white-space: pre-wrap; }
+
+.completion-form {
+  margin-top: 2rem;
+  border-top: 1px solid #334155;
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.completion-form h3 { font-size: 1.1rem; }
+
+.completion-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.completion-form select,
+.completion-form textarea {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.completion-form textarea { min-height: 80px; resize: vertical; }
+
+.completion-form button {
+  background: #f59e0b;
+  color: #0f172a;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.completion-form button:hover:not(:disabled) { background: #d97706; }
+.completion-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.completion-result {
+  margin-top: 2rem;
+  border-top: 1px solid #334155;
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.completion-result h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.completion-result p { color: #94a3b8; margin-bottom: 1rem; }
+.completion-result button {
+  background: #f59e0b;
+  color: #0f172a;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Skill Tree */
+.skill-tree-page { height: 100vh; display: flex; flex-direction: column; }
+
+.skill-tree-canvas {
+  flex: 1;
+  position: relative;
+  margin: 1.5rem 2rem;
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.skill-tree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.skill-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.skill-node-inner {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  transition: border-color 0.2s;
+}
+
+.skill-node.unlocked .skill-node-inner { border-color: #f59e0b; background: #1c1400; }
+.skill-node.locked .skill-node-inner { opacity: 0.6; }
+
+.skill-node-name { font-weight: 600; font-size: 0.72rem; color: #e2e8f0; }
+.skill-node-stars { font-size: 0.6rem; }
+.skill-node-xp { color: #f59e0b; font-weight: 600; }
+.skill-node-link { color: #f59e0b; font-size: 0.65rem; }
+.skill-node-locked-label { color: #64748b; font-size: 0.65rem; }
